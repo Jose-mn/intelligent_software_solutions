@@ -1,0 +1,17 @@
+Accuracy: 0.9736842105263158
+F1 macro: 0.9712773998488284
+F1 weighted: 0.9734654095556351
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      benign       0.96      1.00      0.98        72
+   malignant       1.00      0.93      0.96        42
+
+    accuracy                           0.97       114
+   macro avg       0.98      0.96      0.97       114
+weighted avg       0.97      0.97      0.97       114
+
+Confusion Matrix:
+[[72  0]
+ [ 3 39]]

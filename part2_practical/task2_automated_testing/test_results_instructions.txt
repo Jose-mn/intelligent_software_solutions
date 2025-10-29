@@ -1,0 +1,18 @@
+Test Results Instructions
+-------------------------
+1) Start a local server in the folder with sample_login_page.html:
+   cd week4_ai_in_software_engineering/part2_practical/task2_automated_testing
+   python -m http.server 8000
+
+2) In a new terminal, run:
+   python login_test.py
+
+3) The script will save:
+   - valid_test_result.png
+   - invalid_test_result.png
+   in the current working directory (where login_test.py is located).
+
+4) Collect these screenshots and include them in your report.
+
+Notes on AI testing:
+- If you use Testim.io or other AI test platforms, they provide a UI to auto-heal selectors and prioritize tests; this script demonstrates basic automation with Selenium.

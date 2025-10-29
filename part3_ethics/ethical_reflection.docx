@@ -1,0 +1,15 @@
+# Ethical Reflection
+
+**Potential Biases:**  
+- **Sampling bias:** If training data overrepresents particular teams, modules, or time windows, the model may learn patterns specific to those groups and misprioritize issues for underrepresented teams.
+- **Labeling bias:** Human-labeled priorities can reflect subjective judgment or managerial preferences; inconsistent labeling introduces noise and unfair prioritization.
+- **Feature bias:** Using proxies (e.g., reporter identity, language pattern) may encode socio-technical biases.
+
+**Mitigation with IBM AI Fairness 360 (AIF360):**  
+- **Detection:** Use AIF360 to compute fairness metrics (e.g., disparate impact, equal opportunity) across protected or relevant groups (team, region).
+- **Preprocessing:** Apply reweighting or sampling methods to balance underrepresented groups before training.
+- **In-processing/post-processing:** Use adversarial debiasing or post-hoc calibration adjustments to reduce unfair outcomes while preserving utility.
+- **Ongoing monitoring:** Deploy fairness checks in CI/CD to detect drift and retrain models with diverse data periodically.
+
+**Governance:**  
+Document model assumptions and maintain human-in-the-loop workflows for final decision-making. Audit logs and appeal mechanisms should exist for users affected by automated prioritization.

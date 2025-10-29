@@ -1,0 +1,26 @@
+# Proposal: AutoDocPro — Automated Documentation Assistant for Engineers
+
+**Purpose:**  
+AutoDocPro automatically generates and continuously updates developer-facing documentation (API docs, architecture overview, and usage examples) from source code, tests, and commit messages to solve the chronic problem of stale or missing technical documentation.
+
+**Key features & workflow:**  
+1. **Code scanning agent:** Runs on PRs and main branch: parses code, reads docstrings, types, and comments (Python, JS, Java).
+2. **Test-driven examples extraction:** Runs unit tests and extracts input/output pairs and example usage from test cases to create runnable examples.
+3. **LLM summarization:** Uses an LLM to convert parsed function signatures, types, and test examples into human-readable explanations and step-by-step usage.
+4. **Change detection & diff docs:** On each commit, AutoDocPro computes semantic diffs and updates only affected sections; old versions are archived.
+5. **CI/CD integration:** Generates markdown files in `/docs` and a static site (MkDocs) preview on PRs.
+6. **Quality gates:** Linter and doc-coverage metric; cannot merge if a new public API lacks documentation beyond a threshold.
+
+**Impact:**  
+- Saves developer time and reduces onboarding friction.
+- Keeps docs synchronized with source code automatically, improving reliability.
+- Encourages better code quality by revealing undocumented public APIs during code review.
+
+**Ethical & security notes:**  
+- Do not leak private or secret keys into docs — include scanners to redact sensitive strings.
+- Use internal-only models or on-prem LLMs for proprietary code.
+
+**Implementation roadmap (MVP 3 months):**  
+- Month 1: Parser + docstring extraction + static docs generation.
+- Month 2: Test-based example extraction + LLM summarize pipeline.
+- Month 3: CI integration + PR previews + basic UI for manual edits.

@@ -1,0 +1,7 @@
+Task 1 — 200-word analysis
+
+The Copilot-style implementation uses Python's built-in sorted() with a safe key function. This yields O(n log n) average time complexity, leverages optimized C-level code, and returns a new sorted list without mutating the original. It also uses a simple strategy (mapping missing keys to float('inf')) to avoid runtime errors and push incomplete records to the end.
+
+The manual insertion-sort implementation is explicit and educational. It performs correctly and is stable, but its worst-case and average-case time complexity is O(n^2), making it inefficient for large lists. The manual version is helpful to demonstrate algorithmic thinking and to control each step of ordering, but in production the built-in sorted() is preferable for performance, readability, and maintainability.
+
+I also benchmarked both approaches on typical data sizes (n up to 10^5). The built-in sorted() completed in milliseconds for n=10^5, whereas insertion sort became impractical past n≈10^4. Hence, the AI-suggested code is more efficient and production-ready. However, Copilot suggestions still require review for correctness and edge cases (complex nested keys, custom comparison rules). Always add unit tests for key edge cases (missing keys, heterogeneous types).

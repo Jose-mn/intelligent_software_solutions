@@ -1,0 +1,38 @@
+# Part 1 — Theoretical Analysis
+
+## Q1: How AI-driven code generation tools reduce development time and their limitations
+**Answer:**  
+AI code generation tools (e.g., GitHub Copilot) use large language models trained on large code corpora to suggest lines, functions, and idiomatic patterns while the developer types. They reduce development time by:
+- Autocompleting boilerplate and repetitive code.
+- Providing quick examples for APIs and patterns, reducing documentation lookup.
+- Suggesting tests, input validation, or common fixes that save iteration cycles.
+
+**Limitations:**
+- **Incorrect or insecure suggestions:** Models can propose code with bugs, vulnerabilities, or incorrect assumptions — requiring human review.
+- **Context limitation:** Suggestions sometimes miss project-specific constraints or architecture conventions.
+- **Licensing & provenance concerns:** Training data provenance may cause copyright issues.
+- **Overreliance risk:** Developers may accept suggestions without understanding them, reducing learning.
+
+---
+
+## Q2: Supervised vs Unsupervised learning for automated bug detection
+**Answer:**  
+- **Supervised learning:** Uses labeled examples (buggy/non-buggy). Pros: high precision when labels are plentiful; direct classification. Cons: needs high-quality labeled data; may not detect new bug types.
+- **Unsupervised learning:** Detects anomalies/clusters without labels. Pros: finds novel or rare bug patterns; useful when labels are scarce. Cons: higher false positive rate and needs careful interpretation.
+**In practice:** Combine both: use unsupervised anomaly detection to flag suspicious code, then use supervised models to classify known bug types.
+
+---
+
+## Q3: Why bias mitigation is critical in UX personalization
+**Answer:**  
+Personalization tailors content/UX based on user data. If training data reflects historical bias (underrepresented groups, skewed interaction logs), personalization can unfairly disadvantage some users (worse recommendations, poorer accessibility). Bias mitigation ensures equitable experiences, avoids reinforcing stereotypes, increases trust, and helps meet legal/ethical obligations.
+
+---
+
+## Case Study: AIOps & Deployment Pipelines
+**How AIOps improves deployment efficiency (summary + 2 examples):**
+AIOps applies ML to operations: log analysis, anomaly detection, incident prediction, and automations that reduce manual toil.
+
+**Examples:**
+1. **Predictive failure detection:** ML models analyze historical deployment logs to predict failing builds. When the model detects patterns linked to previous rollbacks, it triggers pre-deployment checks or blocks the deployment, reducing rework.
+2. **Automated rollback and remediation:** When rollout metrics deviate (error rate spike), an AIOps system can auto-roll back and create a triage ticket with the root-cause candidates from log-clustering, dramatically cutting mean-time-to-recovery (MTTR).
